@@ -111,7 +111,7 @@ the **same** even with inline stuff
         html = node.to_html()
         self.assertEqual(
             html,
-            "<div><h3>Heading first level with <b>fat text</b> inside</h3></div>",
+            "<div><h1>Heading first level with <b>fat text</b> inside</h1></div>",
         )
 
     def test_heading_h3(self):
