@@ -122,6 +122,16 @@ the **same** even with inline stuff
             html,
             "<div><h3>Heading third level with <b>fat text</b> inside</h3></div>",
         )
+
+    def test_heading_h6(self):
+        md = "###### Heading sixth level with **fat text** inside"
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+        self.assertEqual(
+            html,
+            "<div><h6>Heading sixth level with <b>fat text</b> inside</h6></div>",
+        )
+
     def test_heading_with_code(self):
         md = """
 # Title line
@@ -136,4 +146,20 @@ this is a code block
         self.assertEqual(
             html,
             "<div><h1>Title line</h1><pre><code>this is a code block\n</code></pre></div>"
+        )
+
+    def test_6_heading_with_code(self):
+        md = """
+###### Title line
+
+```
+this is a code block
+```
+
+"""
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+        self.assertEqual(
+            html,
+            "<div><h6>Title line</h6><pre><code>this is a code block\n</code></pre></div>"
         )
