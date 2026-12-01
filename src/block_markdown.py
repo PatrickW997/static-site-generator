@@ -68,6 +68,17 @@ def markdown_to_html_node(markdown: str) -> ParentNode:
             html_code_node = text_node_to_html_node(code_text_node)
             converted_markdown.append(ParentNode("pre",[ParentNode("code", [html_code_node])]))
 
+        if block_blocktype == BlockType.HEADING:
+            pass
+
+        if block_blocktype == BlockType.QUOTE:
+            pass
+
+        if block_blocktype == BlockType.UNORDERED_LIST:
+            pass
+
+        if block_blocktype == BlockType.ORDERED_LIST:
+            pass
 
 
     return ParentNode("div",converted_markdown)
