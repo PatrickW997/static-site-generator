@@ -61,6 +61,15 @@ def markdown_to_html_node(markdown: str) -> ParentNode:
         if block_blocktype == BlockType.PARAGRAPH:
             paragraph_text = block.replace("\n", " ")
             converted_markdown.append(ParentNode("p", text_to_children(paragraph_text)))
+
+        if block_blocktype == BlockType.CODE:
+            code_text = block[4:-3]
+            code_text_node = TextNode(code_text, TextType.TEXT)
+            html_code_node = text_node_to_html_node(code_text_node)
+            converted_markdown.append(ParentNode("pre",[ParentNode("code", [html_code_node])]))
+
+
+
     return ParentNode("div",converted_markdown)
 
 def text_to_children(text_value : str) -> list[HTMLNode]: # helper function that will find children for above
