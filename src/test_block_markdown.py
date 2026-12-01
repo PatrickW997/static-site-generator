@@ -104,3 +104,36 @@ the **same** even with inline stuff
             html,
             "<div><pre><code>This is text that _should_ remain\nthe **same** even with inline stuff\n</code></pre></div>",
         )
+
+    def test_heading_h1(self):
+        md = "# Heading first level with **fat text** inside"
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+        self.assertEqual(
+            html,
+            "<div><h3>Heading first level with <b>fat text</b> inside</h3></div>",
+        )
+
+    def test_heading_h3(self):
+        md = "### Heading third level with **fat text** inside"
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+        self.assertEqual(
+            html,
+            "<div><h3>Heading third level with <b>fat text</b> inside</h3></div>",
+        )
+    def test_heading_with_code(self):
+        md = """
+# Title line
+
+```
+this is a code block
+```
+
+"""
+        node = markdown_to_html_node(md)
+        html = node.to_html()
+        self.assertEqual(
+            html,
+            "<div><h1>Title line</h1><pre><code>this is a code block\n</code></pre></div>"
+        )
