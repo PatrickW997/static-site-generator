@@ -69,7 +69,9 @@ def markdown_to_html_node(markdown: str) -> ParentNode:
             converted_markdown.append(ParentNode("pre",[ParentNode("code", [html_code_node])]))
 
         if block_blocktype == BlockType.HEADING:
-            pass
+            heading_split = block.split(" ", 1)
+            heading_tag = f"h{len(heading_split[0])}"
+            converted_markdown.append(ParentNode(heading_tag, text_to_children(heading_split[1])))
 
         if block_blocktype == BlockType.QUOTE:
             pass
